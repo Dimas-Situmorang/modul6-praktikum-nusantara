@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../models/state_model.dart';
@@ -125,9 +125,24 @@ class _KerangkaNavigasiState extends State<KerangkaNavigasi> {
                       label: Text('Layanan'),
                     ),
                     NavigationRailDestination(
-                      icon: Icon(Icons.people_outline),
-                      selectedIcon: Icon(Icons.people),
-                      label: Text('Warga'),
+                      icon: BlocSelector<PengajuanCubit, List<String>, int>(
+                        selector: (items) => items.length,
+                        builder: (context, count) => Badge(
+                          isLabelVisible: count > 0,
+                          label: Text('$count'),
+                          child: const Icon(Icons.people_outline),
+                        ),
+                      ),
+                      selectedIcon:
+                          BlocSelector<PengajuanCubit, List<String>, int>(
+                            selector: (items) => items.length,
+                            builder: (context, count) => Badge(
+                              isLabelVisible: count > 0,
+                              label: Text('$count'),
+                              child: const Icon(Icons.people),
+                            ),
+                          ),
+                      label: const Text('Warga'),
                     ),
                   ],
                 ),

@@ -13,4 +13,10 @@ class PengajuanCubit extends Cubit<List<String>> {
   PengajuanCubit() : super(const []);
   int get totalPengajuan => state.length;
   void tambah(String nama) => emit(List.unmodifiable([...state, nama]));
+
+  int kirimSemua() {
+    final jumlah = state.length;
+    if (jumlah > 0) emit(const []);
+    return jumlah;
+  }
 }
