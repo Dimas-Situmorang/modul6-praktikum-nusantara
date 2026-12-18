@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/layanan.dart';
 import '../pages/app_pages.dart';
 import 'kerangka_navigasi.dart';
@@ -12,11 +13,11 @@ class AppRoutes {
   static const tidakDikenal = '/route-tidak-dikenal';
 
   static Map<String, WidgetBuilder> daftarRoute() => {
-        beranda: (_) => const KerangkaNavigasi(),
-        riwayat: (_) => const RiwayatPage(),
-        pengaturan: (_) => const HalamanInfo(judul: 'Pengaturan Kota'),
-        tentang: (_) => const HalamanInfo(judul: 'Tentang Aplikasi'),
-      };
+    beranda: (_) => const KerangkaNavigasi(),
+    riwayat: (_) => const RiwayatPage(),
+    pengaturan: (_) => const HalamanInfo(judul: 'Pengaturan Kota'),
+    tentang: (_) => const HalamanInfo(judul: 'Tentang Aplikasi'),
+  };
 
   static Route<dynamic>? bentukRoute(RouteSettings settings) {
     if (settings.name == detail) {

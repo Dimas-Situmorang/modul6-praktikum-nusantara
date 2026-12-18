@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'models/state_model.dart';
 import 'cubit/theme_cubit.dart';
 import 'theme/app_theme.dart';
@@ -19,10 +20,17 @@ void main() => runApp(
 class NusantaraApp extends StatelessWidget {
   const NusantaraApp({super.key});
   @override
-  Widget build(BuildContext context) => BlocBuilder<ThemeCubit, ThemeMode>(builder: (context, mode) => MaterialApp(
-    title: 'Nusantara Cerdas Mobile', debugShowCheckedModeBanner: false,
-    theme: AppTheme.light, darkTheme: AppTheme.dark, themeMode: mode,
-    initialRoute: AppRoutes.beranda, routes: AppRoutes.daftarRoute(),
-    onGenerateRoute: AppRoutes.bentukRoute, onUnknownRoute: AppRoutes.routeTidakDikenal,
-  ));
+  Widget build(BuildContext context) => BlocBuilder<ThemeCubit, ThemeMode>(
+    builder: (context, mode) => MaterialApp(
+      title: 'Nusantara Cerdas Mobile',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: mode,
+      initialRoute: AppRoutes.beranda,
+      routes: AppRoutes.daftarRoute(),
+      onGenerateRoute: AppRoutes.bentukRoute,
+      onUnknownRoute: AppRoutes.routeTidakDikenal,
+    ),
+  );
 }
